@@ -1,0 +1,225 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>June 2026 Tracker</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
+
+  :root{
+    --bg:#0e0f0d;
+    --panel:#16181500;
+    --card:#1a1c19;
+    --line:#2c2f29;
+    --ink:#ece9e1;
+    --muted:#8b8d83;
+    --dim:#5e605a;
+    --gold:#d8b25a;
+    --green:#7fae6a;
+    --red:#cf6b5a;
+    --accent:#d8b25a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(216,178,90,.06), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Newsreader',serif;
+    padding:38px 22px 70px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  header{margin-bottom:26px}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+  h1{font-family:'Instrument Serif',serif;font-size:58px;line-height:.94;font-weight:400;margin:6px 0 2px;letter-spacing:-.5px}
+  h1 em{font-style:italic;color:var(--gold)}
+  .sub{color:var(--muted);font-size:15px;max-width:46ch}
+
+  .tiers{display:flex;gap:8px;margin:26px 0 8px}
+  .tier{
+    flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;cursor:pointer;transition:.18s;text-align:left;
+  }
+  .tier:hover{border-color:#3d4039}
+  .tier.on{border-color:var(--gold);background:#1f2018}
+  .tier .tlabel{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .tier.on .tlabel{color:var(--gold)}
+  .tier .tval{font-family:'Space Mono',monospace;font-size:19px;font-weight:700;margin-top:4px}
+  .tier .tnote{font-size:12.5px;color:var(--muted);margin-top:2px;font-style:italic}
+
+  .bar-wrap{margin:22px 0 30px}
+  .bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .bar-top .lt{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.05em}
+  .bar-top .big{font-family:'Space Mono',monospace;font-size:15px;color:var(--ink)}
+  .bar-top .big b{color:var(--gold)}
+  .track{height:9px;background:#222420;border-radius:20px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#b8923f,var(--gold));border-radius:20px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .pct{font-family:'Space Mono',monospace;font-size:12px;color:var(--dim);margin-top:7px;text-align:right}
+
+  .week{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:11px;position:relative;overflow:hidden;
+  }
+  .week.met{border-color:rgba(127,174,106,.5)}
+  .week.met::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}
+  .wk-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .wk-name{font-family:'Instrument Serif',serif;font-size:24px}
+  .wk-dates{font-family:'Space Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.08em}
+  .wk-target{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--muted);margin-top:3px}
+  .wk-target b{color:var(--ink)}
+
+  .expense{
+    display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+    background:rgba(207,107,90,.1);border:1px solid rgba(207,107,90,.3);
+    border-radius:7px;padding:5px 9px;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--red)
+  }
+  .expense.paid{background:rgba(127,174,106,.1);border-color:rgba(127,174,106,.3);color:var(--green);text-decoration:line-through;opacity:.7}
+
+  .wk-input{display:flex;align-items:center;gap:10px;margin-top:13px}
+  .wk-input label{font-family:'Space Mono',monospace;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+  .moneyfield{display:flex;align-items:center;background:#101210;border:1px solid var(--line);border-radius:8px;padding:0 10px;flex:1;max-width:180px}
+  .moneyfield span{color:var(--dim);font-family:'Space Mono',monospace}
+  .moneyfield input{
+    background:none;border:none;outline:none;color:var(--ink);
+    font-family:'Space Mono',monospace;font-size:15px;padding:9px 6px;width:100%;
+  }
+  .status{font-family:'Space Mono',monospace;font-size:12px;margin-left:auto}
+  .status.ok{color:var(--green)}
+  .status.under{color:var(--muted)}
+
+  footer{margin-top:26px;color:var(--dim);font-size:13px;line-height:1.5;font-style:italic}
+  .reset{margin-top:14px;background:none;border:1px solid var(--line);color:var(--dim);font-family:'Space Mono',monospace;font-size:11px;padding:7px 13px;border-radius:8px;cursor:pointer;letter-spacing:.08em}
+  .reset:hover{border-color:var(--red);color:var(--red)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Operation Jah Mills · 30 days</div>
+    <h1>June <em>2026</em></h1>
+    <p class="sub">Pick a finish line. Log what you actually bank each week. The bar tracks you against that tier's cumulative pace.</p>
+  </header>
+
+  <div class="tiers" id="tiers"></div>
+
+  <div class="bar-wrap">
+    <div class="bar-top">
+      <span class="lt">Banked so far</span>
+      <span class="big"><b id="bankedTotal">$0</b> / <span id="tierTotal">$5,567</span></span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="pct" id="pct">0% of tier</div>
+  </div>
+
+  <div id="weeks"></div>
+
+  <footer id="footnote"></footer>
+  <button class="reset" id="reset">Reset all entries</button>
+</div>
+
+<script>
+const TIERS = {
+  1:{total:5567, note:"bills floor"},
+  2:{total:16780, note:"+ apt + ad budget"},
+  3:{total:19980, note:"full sheet"}
+};
+const WEEKS = [
+  {id:"w1", name:"Week 1", dates:"Jun 1–7",  cum:{1:1299,2:3915,3:4662}, expense:null},
+  {id:"w2", name:"Week 2", dates:"Jun 8–14", cum:{1:2598,2:7830,3:9324}, expense:{label:"AMG $880 — Jun 9", amt:880}},
+  {id:"w3", name:"Week 3", dates:"Jun 15–21",cum:{1:3897,2:11745,3:13986}, expense:{label:"Insurance $210 — Jun 15", amt:210}},
+  {id:"w4", name:"Week 4", dates:"Jun 22–28",cum:{1:5196,2:15660,3:18648}, expense:null},
+  {id:"w5", name:"Week 5", dates:"Jun 29–30",cum:{1:5567,2:16780,3:19980}, expense:null}
+];
+const KEY="june_tracker_v1";
+let state={tier:1, banked:{}};
+
+const money=n=>"$"+Math.round(n).toLocaleString();
+
+async function load(){
+  try{const r=await window.storage.get(KEY); if(r&&r.value){state=JSON.parse(r.value);}}
+  catch(e){/* first run, no key */}
+  if(!state.banked) state.banked={};
+  render();
+}
+async function save(){
+  try{await window.storage.set(KEY, JSON.stringify(state));}catch(e){console.error(e);}
+}
+
+function tierEls(){
+  const c=document.getElementById("tiers"); c.innerHTML="";
+  [1,2,3].forEach(t=>{
+    const d=document.createElement("div");
+    d.className="tier"+(state.tier==t?" on":"");
+    d.innerHTML=`<div class="tlabel">Tier ${t}</div><div class="tval">${money(TIERS[t].total)}</div><div class="tnote">${TIERS[t].note}</div>`;
+    d.onclick=()=>{state.tier=t; save(); render();};
+    c.appendChild(d);
+  });
+}
+
+function weekEls(){
+  const c=document.getElementById("weeks"); c.innerHTML="";
+  const t=state.tier;
+  WEEKS.forEach(w=>{
+    const target=w.cum[t];
+    const banked=runningTotal(w.id);
+    const met=banked>=target;
+    const el=document.createElement("div");
+    el.className="week"+(met?" met":"");
+    let exp="";
+    if(w.expense){
+      const paid=(state.banked[w.id]||0)>0 && banked>=target;
+      exp=`<div class="expense${met?' paid':''}">⛽ ${w.expense.label}</div>`;
+    }
+    el.innerHTML=`
+      <div class="wk-head">
+        <div><div class="wk-name">${w.name}</div></div>
+        <div class="wk-dates">${w.dates}</div>
+      </div>
+      <div class="wk-target">Cumulative target by end: <b>${money(target)}</b></div>
+      ${exp}
+      <div class="wk-input">
+        <label>Banked this wk</label>
+        <div class="moneyfield"><span>$</span><input type="number" inputmode="decimal" value="${state.banked[w.id]||''}" data-w="${w.id}" placeholder="0"></div>
+        <span class="status ${met?'ok':'under'}">${met?'✓ on pace ('+money(banked)+')':money(banked)+' / '+money(target)}</span>
+      </div>`;
+    c.appendChild(el);
+  });
+  c.querySelectorAll("input").forEach(inp=>{
+    inp.addEventListener("input",e=>{
+      const v=parseFloat(e.target.value);
+      state.banked[e.target.dataset.w]= isNaN(v)?0:v;
+      save(); barEls(); // light update; full re-render on blur
+    });
+    inp.addEventListener("blur",()=>{save(); render();});
+  });
+}
+
+function runningTotal(uptoId){
+  let sum=0;
+  for(const w of WEEKS){ sum+=(state.banked[w.id]||0); if(w.id===uptoId) break; }
+  return sum;
+}
+function grandTotal(){return WEEKS.reduce((s,w)=>s+(state.banked[w.id]||0),0);}
+
+function barEls(){
+  const total=TIERS[state.tier].total;
+  const banked=grandTotal();
+  const pct=Math.min(100, total? (banked/total*100):0);
+  document.getElementById("bankedTotal").textContent=money(banked);
+  document.getElementById("tierTotal").textContent=money(total);
+  document.getElementById("fill").style.width=pct+"%";
+  document.getElementById("pct").textContent=pct.toFixed(0)+"% of Tier "+state.tier;
+}
+
+function footEls(){
+  document.getElementById("footnote").innerHTML=
+    "Tier 1's pace is the reliable one from your current base. Tier 2 / 3 assume Poly AI, Higgsfield, and UGC are back online — not a Rork-alone plan. Week 2 carries the AMG payment, so front-load it. Not financial advice.";
+}
+
+function render(){tierEls(); weekEls(); barEls(); footEls();}
+
+document.getElementById("reset").onclick=async()=>{
+  state={tier:1,banked:{}}; await save(); render();
+};
+
+load();
+</script>
